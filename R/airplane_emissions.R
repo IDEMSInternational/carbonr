@@ -30,8 +30,8 @@ airplane_emissions <- function(from, to, via = NULL, num_people = 1, radiative_f
   checkmate::assert_logical(include_WTT)
   class <- match.arg(class)
   
-  # Retrieve airport data
-  airport_filter <- airports %>% dplyr::select(Name, City, IATA)
+  # Codes in airportr, plus codes in our copy that airportr no longer lists but still accepts
+  airport_filter <- data.frame(IATA = union(airports$IATA, airportr::airports$IATA))
   
   # Check if from, to, and via airports are valid
   check_valid_airport <- function(airport_code) {

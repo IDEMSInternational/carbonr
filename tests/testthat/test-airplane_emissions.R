@@ -24,3 +24,15 @@ test_that("via option", {
 test_that("via option", {
   expect_gt(airplane_emissions(from = "NBO", to = "LHR"), airplane_emissions(from = "NBO", to = "LHR", include_WTT = FALSE))
 })
+
+# airports that are in airportr, but not in the copy of the data in this package
+test_that("airports found by airport_finder are accepted", {
+  skip_if_not("BER" %in% airportr::airports$IATA)
+  expect_true("BER" %in% airport_finder(city = "Berlin")$IATA)
+  expect_gt(airplane_emissions(from = "BER", to = "LHR"), 0)
+  expect_gt(airplane_emissions(from = "LHR", to = "NBO", via = "BER"), 0)
+})
+
+test_that("former airport codes are still accepted", {
+  expect_gt(airplane_emissions(from = "KIV", to = "LHR"), 0)
+})
